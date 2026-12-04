@@ -3,12 +3,12 @@
       bölümündeki "firebaseConfig" değerlerini buraya yapıştırın.
    ==================================================================== */
 const firebaseConfig = {
-  apiKey: "BURAYA_API_KEY",
-  authDomain: "PROJE-ID.firebaseapp.com",
-  projectId: "PROJE-ID",
-  storageBucket: "PROJE-ID.appspot.com",   // yeni projelerde "PROJE-ID.firebasestorage.app" olabilir
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:xxxxxxxxxxxx"
+  apiKey: "AIzaSyD_PhBNawLu9jBGd-5_aLGfxRF1H3JGIGo",
+  authDomain: "sanzuman.firebaseapp.com",
+  projectId: "sanzuman",
+  storageBucket: "sanzuman.firebasestorage.app",
+  messagingSenderId: "1036029906753",
+  appId: "1:1036029906753:web:3a514c57ace0e2b3739bc0"
 };
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
