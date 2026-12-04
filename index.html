@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakup Akbaba | Otomatik Şanzıman Arıza &amp; Çözüm Bankası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="btnSearch" class="btn ghost" aria-label="Arıza Kodu Sorgula">🔍 <span>Arıza Kodu Sorgula</span></button>
+  <button id="brandHome" class="brand-title">Yakup Akbaba</button>
+  <button id="btnAdd" class="btn primary" aria-label="Arıza Kodu Ekle">+ <span>Arıza Kodu Ekle</span></button>
+</header>
+
+<div id="searchBar" class="searchbar" hidden>
+  <input id="searchInput" type="search" placeholder="Arıza kodu veya belirti yazın (P17BF, vuruntu, geri kaçırma…)" autocomplete="off">
+  <button id="searchClose" class="btn ghost" aria-label="Aramayı kapat">✕</button>
+</div>
+
+<main>
+  <h1 class="page-title">Yakup Akbaba | Otomatik Şanzıman Arıza &amp; Çözüm Bankası</h1>
+  <div id="configWarn" class="warn" hidden>Firebase ayarları girilmemiş. <code>app.js</code> dosyasının en üstündeki <code>firebaseConfig</code> alanını doldurun.</div>
+  <nav id="crumbs" class="crumbs" aria-label="Gezinme yolu"></nav>
+  <section id="view"></section>
+</main>
+
+<!-- Ekleme / Düzenleme paneli -->
+<div id="formModal" class="modal" hidden>
+  <form id="faultForm" class="sheet" autocomplete="off">
+    <div class="sheet-head"><h2 id="formTitle">Arıza Kodu Ekle</h2><button type="button" class="btn ghost" data-close>✕</button></div>
+    <label>Araç Kategorisi
+      <select id="fCat" required>
+        <option>Otomobil</option><option>Arazi, SUV &amp; Pick-up</option>
+      </select></label>
+    <label>Araç Markası <small>(listeden seçin veya yeni yazın)</small>
+      <input id="fBrand" list="brandList" required><datalist id="brandList"></datalist></label>
+    <label>Şanzıman Çeşidi <small>(listeden seçin veya yeni yazın)</small>
+      <input id="fGb" list="gbList" required><datalist id="gbList"></datalist></label>
+    <label>Arıza Kodu
+      <input id="fCode" required placeholder="P17BF" style="text-transform:uppercase"></label>
+    <label>İşlem / Tamir Tarihi
+      <input id="fDate" type="date" required></label>
+    <label>Arıza Belirtileri ve Kesin Çözüm Notu
+      <textarea id="fNotes" rows="6" placeholder="Araç hangi şikayetle geldi? Hangi parça değişti / onarıldı?"></textarea></label>
+    <div class="photos">
+      <span class="lbl">Fotoğraflar</span>
+      <div class="photo-btns">
+        <label class="btn ghost">📷 Kamera<input id="fCam" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="btn ghost">🖼️ Galeri<input id="fGal" type="file" accept="image/*" multiple hidden></label>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+    <div id="formMsg" class="msg" role="status"></div>
+    <button id="btnSave" class="btn primary big" type="submit">Kaydet</button>
+  </form>
+</div>
+
+<!-- Detay -->
+<div id="detailModal" class="modal" hidden><div class="sheet" id="detailBody"></div></div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" data-lbclose aria-label="Kapat">✕</button>
+  <button class="lb-nav prev" data-lb="-1" aria-label="Önceki">‹</button>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <button class="lb-nav next" data-lb="1" aria-label="Sonraki">›</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
